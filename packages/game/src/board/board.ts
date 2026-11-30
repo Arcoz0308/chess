@@ -50,4 +50,21 @@ export class Board {
     this.cases = new Array(64);
     return this;
   }
+
+  toAscii(): string {
+    let baseString = "- ".repeat(16);
+
+    for (let row = 7; row >= 0; row--) {
+      baseString += "\n- - - - ";
+      for (let colown = 1; colown <= 8; colown++) {
+        const piece = this.getAtCase((row * 8) + colown);
+        baseString += piece ?? "x";
+        baseString += " ";
+      }
+      baseString += "- - - -"
+    }
+    baseString += "\n";
+    baseString += "- ".repeat(16)
+    return baseString;
+  }
 }

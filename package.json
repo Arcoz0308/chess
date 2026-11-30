@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "vitest"
+    "test": "vitest",
+    "build": "pnpm -r --if-present build"
   },
   "keywords": [],
   "author": "",
