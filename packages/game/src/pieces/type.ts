@@ -9,3 +9,8 @@ export type WhitePiecesNames =
 export type BlackPiecesNames = Uppercase<WhitePiecesNames>;
 
 export type PiecesNames = WhitePiecesNames | BlackPiecesNames;
+
+export enum Color {
+  White,
+  Black
+}

@@ -1,9 +1,11 @@
-import { isValidePiece } from "../pieces/function";
-import { PiecesNames } from "../pieces/type";
+import { getPieceColor, isValidePiece } from "../pieces/function";
+import { Color, PiecesNames } from "../pieces/type";
+import { valideNumericPosition } from "../utils/valide";
 
 export class Board {
 
   private cases: (PiecesNames | undefined)[] = new Array(64);
+  private _turn: Color = Color.White;
 
   constructor() {
   }
@@ -40,9 +42,7 @@ export class Board {
   }
 
   getAtCase(position: number): PiecesNames | undefined {
-    if (position < 1 || position > 64) {
-      throw new Error("Position of piece must be between 1 and 64");
-    }
+    valideNumericPosition(position);
     return this.cases[position - 1];
   }
 
@@ -66,5 +66,23 @@ export class Board {
     baseString += "\n";
     baseString += "- ".repeat(16)
     return baseString;
+  }
+
+  get turn(): Color {
+    return this._turn;
+  }
+
+  move(oldPosition: number, newPosition: number, promotion?: PiecesNames) {
+    valideNumericPosition(oldPosition, "oldPosition of piece must be between 1 and 64");
+    valideNumericPosition(newPosition, "newPosition of piece must be between 1 and 64");
+
+    const piece = this.getAtCase(oldPosition);
+    if (!piece) {
+      throw new Error(`No piece at position ${oldPosition}`);
+    }
+
+    if (getPieceColor(piece) !== this._turn) {
+      throw new Error(`Invalid move, is ${this._turn === 0 ? "White" : "Black"} turn`);
+    }
   }
 }

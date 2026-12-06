@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { stringPositionToNumeric } from "./convert";
+import { numericPositionToString, stringPositionToNumeric } from "./convert";
 
 describe.concurrent("stringPositionToNumeric", () => {
   it("Should convert correctly valid values", () => {
@@ -21,5 +21,18 @@ describe.concurrent("stringPositionToNumeric", () => {
     expect(() => stringPositionToNumeric("8A")).toThrow("Invalid Row");
     // @ts-expect-error
     expect(() => stringPositionToNumeric("0A")).toThrow("Invalid Row");
+  });
+})
+
+describe.concurrent("numericPositionToString", () => {
+  it("Should convert correctly valid values", () => {
+    expect(numericPositionToString(64)).toBe("H8");
+    expect(numericPositionToString(1)).toBe("A1");
+    expect(numericPositionToString(2)).toBe("A2");
+    expect(numericPositionToString(11)).toBe("B3");
+  });
+  it("Shloud throw if invalid values", () => {
+    expect(() => numericPositionToString(0)).toThrow();
+    expect(() => numericPositionToString(65)).toThrow();
   })
 })
