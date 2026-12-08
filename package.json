@@ -1,15 +1,17 @@
 {
   "name": "chess",
+  "type": "module",
   "version": "1.0.0",
+  "packageManager": "pnpm@12.23.0",
   "description": "",
+  "author": "",
+  "license": "ISC",
+  "keywords": [],
   "main": "index.js",
   "scripts": {
     "test": "vitest",
     "build": "pnpm -r --if-present build"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
@@ -17,10 +19,14 @@
       "onFail": "download"
     }
   },
-  "packageManager": "pnpm@12.23.0",
-  "type": "module",
   "dependencies": {
-    "typescript": "^7.0.2",
+    "typescript": "^6.0.3",
     "vitest": "^5.1.2"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "^10.0.0",
+    "@eslint-react/eslint-plugin": "^5.28.6",
+    "eslint": "^10.13.0",
+    "eslint-plugin-react-refresh": "^0.5.7"
   }
 }

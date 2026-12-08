@@ -1,4 +1,4 @@
-import { valideNumericPosition } from "../utils/valide"
+import { valideNumericPosition } from "../utils/valide";
 
 export type Directions = [number[], number[], number[], number[]];
 
@@ -36,7 +36,9 @@ export function getDirection(position: number, rowBase: number, colownBase: numb
   const positions: number[] = [];
 
   const baseRow = Math.ceil(position / 8);
-  const baseColown = position % 8 === 0 ? 8 : position % 8;
+  const baseColown = position % 8 === 0
+    ? 8
+    : position % 8;
 
   for (let i = 1; i <= 8; i++) {
     const calculatedRow = baseRow + (i * rowBase);

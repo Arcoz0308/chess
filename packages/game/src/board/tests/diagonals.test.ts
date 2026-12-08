@@ -3,7 +3,7 @@ import { stringPositionToNumeric } from "../../utils/convert";
 import { getDiagonals } from "../directions";
 
 describe.concurrent("getDiagonals", () => {
-  it("Should return correct diagonals from border", () => {
+  it("should return correct diagonals from border", () => {
     const basePosition = stringPositionToNumeric("A1");
     const diagonals = getDiagonals(basePosition);
 
@@ -20,7 +20,7 @@ describe.concurrent("getDiagonals", () => {
     expect(diagonals[0][5]).toBe(stringPositionToNumeric("G7"));
     expect(diagonals[0][6]).toBe(stringPositionToNumeric("H8"));
   });
-  it("Should return 4 directions from center", () => {
+  it("should return 4 directions from center", () => {
     const basePosition = stringPositionToNumeric("E4");
     const diagonals = getDiagonals(basePosition);
 
@@ -46,4 +46,4 @@ describe.concurrent("getDiagonals", () => {
     expect(diagonals[3][2]).toBe(stringPositionToNumeric("B7"));
     expect(diagonals[3][3]).toBe(stringPositionToNumeric("A8"));
   });
-})
+});

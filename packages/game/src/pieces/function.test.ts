@@ -3,7 +3,7 @@ import { getPieceColor, isValidePiece } from "./function";
 import { Color } from "./type";
 
 describe.concurrent("valide piece char", () => {
-  it("Should return true if valid piece", () => {
+  it("should return true if valid piece", () => {
     expect(isValidePiece("p")).toBe(true);
     expect(isValidePiece("P")).toBe(true);
     expect(isValidePiece("n")).toBe(true);
@@ -17,7 +17,7 @@ describe.concurrent("valide piece char", () => {
     expect(isValidePiece("k")).toBe(true);
     expect(isValidePiece("K")).toBe(true);
   });
-  it("Should return false if invalid piece", () => {
+  it("should return false if invalid piece", () => {
     expect(isValidePiece("c")).toBe(false);
     expect(isValidePiece("pp")).toBe(false);
     expect(isValidePiece("pP")).toBe(false);
@@ -27,7 +27,7 @@ describe.concurrent("valide piece char", () => {
   });
 });
 describe.concurrent("getPieceColor", () => {
-  it("Should return wright color", () => {
+  it("should return wright color", () => {
     // White
     expect(getPieceColor("p")).toBe(Color.White);
     expect(getPieceColor("n")).toBe(Color.White);
@@ -42,5 +42,5 @@ describe.concurrent("getPieceColor", () => {
     expect(getPieceColor("R")).toBe(Color.Black);
     expect(getPieceColor("Q")).toBe(Color.Black);
     expect(getPieceColor("R")).toBe(Color.Black);
-  })
-})
+  });
+});

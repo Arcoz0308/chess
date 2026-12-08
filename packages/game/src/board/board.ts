@@ -1,14 +1,15 @@
+import type { PiecesNames } from "../pieces/type";
 import { getPieceColor, isValidePiece } from "../pieces/function";
-import { Color, PiecesNames } from "../pieces/type";
+import { Color } from "../pieces/type";
 import { valideNumericPosition } from "../utils/valide";
 
 export class Board {
-
-  private cases: (PiecesNames | undefined)[] = new Array(64);
+  private cases: (PiecesNames | undefined)[] = Array.from({ length: 64 });
   private _turn: Color = Color.White;
 
   constructor() {
   }
+
   // position 1 = A1, position 2 = A2, position 64 = H8
   setAtCase(position: number, piece: PiecesNames | undefined): this {
     if (position < 1 || position > 64) {
@@ -19,11 +20,11 @@ export class Board {
   }
 
   /**
-  *  format, a PieceName or a number of free case in row (max 8);
-  *  example : rnbqkbnrpppppppp8888PPPPPPPPRNBQKBNR
-  */
+   *  format, a PieceName or a number of free case in row (max 8);
+   *  example : rnbqkbnrpppppppp8888PPPPPPPPRNBQKBNR
+   */
   bulkUpdateCases(pieces: string): this {
-    this.resetCases()
+    this.resetCases();
     let n = 1;
     const piecesValues = pieces.split("");
     for (const piece of piecesValues) {
@@ -33,7 +34,7 @@ export class Board {
         continue;
       }
       const parsed = parseInt(piece, 10);
-      if (isNaN(parsed) || parsed < 1 || parsed > 8) {
+      if (Number.isNaN(parsed) || parsed < 1 || parsed > 8) {
         throw new Error(`Get unknow value ${piece} for bulk update`);
       }
       n += parsed;
@@ -47,7 +48,7 @@ export class Board {
   }
 
   resetCases(): this {
-    this.cases = new Array(64);
+    this.cases = Array.from({ length: 64 });
     return this;
   }
 
@@ -61,10 +62,10 @@ export class Board {
         baseString += piece ?? "x";
         baseString += " ";
       }
-      baseString += "- - - -"
+      baseString += "- - - -";
     }
     baseString += "\n";
-    baseString += "- ".repeat(16)
+    baseString += "- ".repeat(16);
     return baseString;
   }
 
@@ -72,7 +73,7 @@ export class Board {
     return this._turn;
   }
 
-  move(oldPosition: number, newPosition: number, promotion?: PiecesNames) {
+  move(oldPosition: number, newPosition: number, _promotion?: PiecesNames) {
     valideNumericPosition(oldPosition, "oldPosition of piece must be between 1 and 64");
     valideNumericPosition(newPosition, "newPosition of piece must be between 1 and 64");
 
@@ -82,7 +83,9 @@ export class Board {
     }
 
     if (getPieceColor(piece) !== this._turn) {
-      throw new Error(`Invalid move, is ${this._turn === 0 ? "White" : "Black"} turn`);
+      throw new Error(`Invalid move, is ${this._turn === 0
+        ? "White"
+        : "Black"} turn`);
     }
   }
 }
