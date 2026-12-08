@@ -34,18 +34,20 @@ export function getDirection(position: number, rowBase: number, colownBase: numb
   valideNumericPosition(position);
 
   const positions: number[] = [];
-  for (let row = 1; row <= 8; row++) {
-    const calculatedRow = Math.ceil(position / 8) + (rowBase * row);
+
+  const baseRow = Math.ceil(position / 8);
+  const baseColown = position % 8 === 0 ? 8 : position % 8;
+
+  for (let i = 1; i <= 8; i++) {
+    const calculatedRow = baseRow + (i * rowBase);
     if (calculatedRow > 8 || calculatedRow < 1) {
       break;
     }
-
-    for (let colown = 1; colown <= 8; colown++) {
-      const initialColown = position % 8 === 0 ? 8 : position % 8;
-      const calculatedColown = initialColown + (colownBase * colown);
-
-      positions.push((calculatedRow * 8) + calculatedColown);
+    const calculatedColown = baseColown + (i * colownBase);
+    if (calculatedColown > 8 || calculatedColown < 1) {
+      break;
     }
+    positions.push((calculatedRow * 8) - 8 + calculatedColown);
   }
   return positions;
 }
